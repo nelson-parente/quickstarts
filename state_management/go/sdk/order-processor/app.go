@@ -43,6 +43,6 @@ func main() {
 		}
 		fmt.Println("Deleted Order:", string(order))
 
-		time.Sleep(5000)
+		time.Sleep(500 * time.Millisecond)
 	}
 }

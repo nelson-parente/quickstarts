@@ -12,9 +12,11 @@ for (int i = 1; i <= 20; i++) {
     Console.CancelKeyPress += (object? sender, ConsoleCancelEventArgs e) => cts.Cancel();
 
     // Invoking a service
-    var response = await client.PostAsJsonAsync("/orders", order, cts.Token);
+    // A body with a known length lets the sidecar replay the request when it retries
+    var content = new StringContent(JsonSerializer.Serialize(order), Encoding.UTF8, "application/json");
+    var response = await client.PostAsync("/orders", content, cts.Token);
 
-    Console.WriteLine("Order passed: " + order);
+    Console.WriteLine((response.IsSuccessStatusCode ? "Order passed: " : $"Order failed ({(int)response.StatusCode}): ") + order);
 
     await Task.Delay(TimeSpan.FromSeconds(1));
 }

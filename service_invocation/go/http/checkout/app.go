@@ -20,9 +20,7 @@ func main() {
 	if daprHttpPort == "" {
 		daprHttpPort = "3500"
 	}
-	client := &http.Client{
-		Timeout: 15 * time.Second,
-	}
+	client := &http.Client{}
 	for i := 1; i <= 20; i++ {
 		order := `{"orderId":` + strconv.Itoa(i) + "}"
 		req, err := http.NewRequest("POST", daprHost+":"+daprHttpPort+"/orders", strings.NewReader(order))
@@ -47,5 +45,7 @@ func main() {
 		response.Body.Close()
 
 		fmt.Println("Order passed:", string(result))
+
+		time.Sleep(1 * time.Second)
 	}
 }
