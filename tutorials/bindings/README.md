@@ -258,9 +258,8 @@ helm install dapr-kafka bitnami/kafka --version 23.0.7 --wait --namespace kafka 
 ```bash
 kubectl -n kafka get pods -w
 
-NAME                     READY   STATUS    RESTARTS   AGE
-dapr-kafka-0             1/1     Running   0          2m7s
-dapr-kafka-zookeeper-0   1/1     Running   0          2m57s
+NAME           READY   STATUS    RESTARTS   AGE
+dapr-kafka-0   1/1     Running   0          2m7s
 ```
 
 ### Deploy Assets

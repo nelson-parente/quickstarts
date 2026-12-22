@@ -13,6 +13,10 @@
 
 replicas: 1
 
+# The bitnami/kafka repository on Docker Hub no longer has the image of this chart version
+image:
+  repository: bitnamilegacy/kafka
+
 # Disable persistent storage
 persistence:
   enabled: false
